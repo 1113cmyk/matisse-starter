@@ -1,9 +1,8 @@
-/* 全屏画布，没有滚动条 / full-screen canvas, no scrollbars */
 html, body {
   margin: 0;
   padding: 0;
   overflow: hidden;
-  background: #2b4fa3;
+  background: #000;
   color: #fff7ea;
   font-family: "Avenir Next", "Helvetica Neue", Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
 }
@@ -12,86 +11,113 @@ canvas {
   display: block;
 }
 
-/* 开始界面 / start screen */
 #intro {
   position: fixed;
   inset: 0;
+  z-index: 10;
   display: flex;
   align-items: center;
   justify-content: center;
-  background: #2b4fa3;
-  z-index: 10;
   padding: 16px;
   overflow-y: auto;
+  background: rgba(0, 0, 0, 0.72);
+  backdrop-filter: blur(8px);
 }
 
 .card {
-  max-width: 640px;
-  padding: 28px 32px;
-  background: rgba(26, 50, 110, 0.9);
-  border: 2px solid #d9542f;
-  border-radius: 12px;
+  max-width: 580px;
+  padding: 30px 34px;
+  border: 1px solid rgba(255, 247, 234, 0.7);
+  border-radius: 18px;
+  background: rgba(18, 18, 18, 0.94);
+  box-shadow: 0 18px 70px rgba(0, 0, 0, 0.28);
   text-align: center;
 }
 
 .card h1 {
-  font-size: clamp(2.2rem, 8vw, 4rem);
   margin: 0;
+  font-size: clamp(2.2rem, 8vw, 3.8rem);
   letter-spacing: 0.06em;
   font-weight: 600;
 }
 
 .sub {
-  margin: 6px 0 18px;
-  opacity: 0.8;
+  margin: 8px 0 20px;
+  opacity: 0.85;
 }
 
 .card ul {
-  list-style: none;
   padding: 0;
-  margin: 0 0 14px;
-  line-height: 1.8;
+  margin: 0 0 18px;
+  list-style: none;
+  line-height: 1.9;
   text-align: left;
 }
 
 .tip {
+  margin: 0 0 22px;
   font-size: 0.9em;
-  opacity: 0.75;
-  margin: 0 0 20px;
+  opacity: 0.78;
 }
 
-kbd {
-  border: 1px solid currentColor;
-  border-radius: 4px;
-  padding: 0 6px;
-  font-size: 0.85em;
-}
-
-#start {
-  font-family: inherit;
-  font-size: 1.15rem;
-  padding: 12px 32px;
-  border: none;
+#start, #clear {
+  padding: 12px 34px;
+  border: 0;
   border-radius: 999px;
   background: #d9542f;
   color: #fff7ea;
+  font: inherit;
+  font-size: 1.1rem;
   cursor: pointer;
 }
 
-#start:hover {
-  filter: brightness(1.15);
+#start:hover, #clear:hover {
+  filter: brightness(1.12);
 }
 
-/* 状态提示 / status line */
-#status {
+#start:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+#clear {
   position: fixed;
+  top: 16px;
   left: 16px;
-  bottom: 12px;
-  font-size: 0.85rem;
-  padding: 3px 8px;
-  border-radius: 4px;
-  background: rgba(0, 0, 0, 0.55);
+  z-index: 3;
+  display: none;
+  padding: 9px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: rgba(24, 24, 24, 0.78);
+  font-size: 0.9rem;
+}
+
+#status, #gesture {
+  position: fixed;
+  padding: 8px 12px;
+  border: 1px solid rgba(255, 247, 234, 0.28);
+  border-radius: 999px;
+  background: rgba(24, 27, 21, 0.68);
   color: #fff;
+  font-size: 0.9rem;
   pointer-events: none;
-  max-width: calc(100vw - 48px);
+  backdrop-filter: blur(8px);
+}
+
+#status {
+  z-index: 20;
+  bottom: 16px;
+  left: 16px;
+  max-width: calc(100vw - 56px);
+}
+
+#gesture {
+  z-index: 2;
+  top: 16px;
+  right: 16px;
+  display: none;
+}
+
+#status:empty {
+  display: none;
 }
