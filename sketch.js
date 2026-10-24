@@ -26,6 +26,36 @@ let paintLayer;
 let lastPaintPoint = null;
 let drawingEnabled = true;
 
+// ---- 音效：每种手势对应一个音符（C 大调五声音阶）----
+let noteOsc = null;
+let noteEnv = null;
+let soundOn = false;
+let lastSoundGesture = "";
+const GESTURE_NOTES = {
+  fist: 261.63,      // C4 握拳 → 红
+  point: 293.66,     // D4 食指指向 → 蓝
+  peace: 329.63,     // E4 比耶 → 绿
+  three: 392.0,      // G4 三指 → 黄
+  open: 440.0,       // A4 张开手掌 → 粉
+  thumbsUp: 523.25,  // C5 点赞 → 紫
+  other: 349.23,     // F4 其他手势 → 米白
+};
+function initSound() {
+  if (noteOsc || !window.p5 || !window.p5.SoundFile) return;
+  noteOsc = new p5.Oscillator("triangle");
+  noteEnv = new p5.Env();
+  noteEnv.setADSR(0.01, 0.08, 0.1, 0.25);
+  noteEnv.setRange(0.35, 0);
+  noteOsc.amp(noteEnv);
+  noteOsc.start();
+  soundOn = true;
+}
+function playGestureNote(gesture) {
+  if (!soundOn || !noteOsc || !noteEnv) return;
+  noteOsc.freq(GESTURE_NOTES[gesture] || 349.23);
+  noteEnv.play();
+}
+
 function setup() {
   createCanvas(windowWidth, windowHeight);
   pixelDensity(1);
@@ -38,6 +68,7 @@ function setup() {
 async function startExperience() {
   if (started) return;
   started = true;
+  initSound();
   select("#start").attribute("disabled", "");
   setStatus("正在请求摄像头权限…");
 
@@ -118,9 +149,15 @@ function draw() {
     }));
 
     if (hands.length > 0) {
+      const currentGesture = hands[0].gesture;
+      if (currentGesture !== lastSoundGesture) {
+        playGestureNote(currentGesture);
+        lastSoundGesture = currentGesture;
+      }
       paintGestureTrail(hands[0]);
     } else {
       lastPaintPoint = null;
+      lastSoundGesture = "";
     }
   }
 
