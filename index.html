@@ -3,10 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>手势光绘</title>
+  <title>连点成图</title>
   <link rel="stylesheet" href="style.css">
 
-  <!-- p5.js：优先使用国内镜像，失败时切换到 jsDelivr -->
   <script src="https://registry.npmmirror.com/p5/1.11.10/files/lib/p5.min.js"></script>
   <script>window.p5 || document.write('<script src="https://cdn.jsdelivr.net/npm/p5@1.11.10/lib/p5.min.js"><\/script>')</script>
   <script src="https://registry.npmmirror.com/p5/1.11.10/files/lib/addons/p5.sound.min.js"></script>
@@ -16,21 +15,57 @@
 <body>
   <div id="intro">
     <div class="card">
-      <h1>手势光绘</h1>
-      <p class="sub">用手势和光点，在黑色画布上自由作画</p>
+      <div class="eyebrow">手势弦艺</div>
+      <h1>连点成图</h1>
+      <p class="sub">把创造性留给你。停下来选钉子，直线由系统完成。</p>
       <ul>
-        <li>张开手掌：粉色光点</li>
-        <li>握拳：红色光点 · 比耶：绿色光点</li>
-        <li>食指指向：蓝色光点 · 点赞：紫色光点</li>
-        <li>移动食指，画出会定格的彩色光点轨迹</li>
-        <li>一次只识别一只手；点击“清空画布”可重新作画</li>
+        <li>外围有 12 个隐藏钉子，食指靠近 64px 时显色吸附</li>
+        <li>停留片刻完成选点，系统自动绘制笔直弦线</li>
+        <li>可选爱心、圆环、星形、花朵与不同颜色/笔触</li>
+        <li>连完一圈后图形完整显现；仅支持摄像头手势</li>
       </ul>
-      <p class="tip">请在光线充足的地方，将手掌对准摄像头。摄像头需要 HTTPS 或 localhost 页面权限。</p>
-      <button id="start">开启摄像头</button>
+      <p class="tip">摄像头需要 HTTPS 或 localhost 权限。请让食指清楚地出现在摄像头画面中。</p>
+      <button id="start" type="button">开启摄像头手势</button>
     </div>
   </div>
-  <button id="clear" type="button">清空画布</button>
-  <div id="status"></div>
+  <div id="toolbar">
+    <div id="shape-controls">
+      <label>图形
+        <select id="shape">
+          <option value="heart">爱心</option>
+          <option value="circle">圆环</option>
+          <option value="star">星形</option>
+          <option value="flower">花朵</option>
+        </select>
+      </label>
+      <label>颜色
+        <select id="line-color">
+          <option value="rose">霓虹粉</option>
+          <option value="cyan">冰蓝</option>
+          <option value="gold">暖金</option>
+          <option value="mint">薄荷绿</option>
+          <option value="violet">紫罗兰</option>
+        </select>
+      </label>
+      <label>笔触
+        <select id="line-style">
+          <option value="glow">发光弦</option>
+          <option value="silk">细丝线</option>
+          <option value="dashed">虚线</option>
+          <option value="double">双股线</option>
+        </select>
+      </label>
+    </div>
+    <button id="clear" type="button">重新开始</button>
+    <button id="save" type="button">保存 PNG</button>
+    <button id="gallery-toggle" type="button">作品画廊</button>
+  </div>
+  <div id="status" role="status">沿外围寻找隐藏钉子，逐步点亮爱心。</div>
   <div id="gesture" aria-live="polite"></div>
+  <div id="hud" aria-live="polite">0 / 12 钉已发现 · 0 / 12 根弦</div>
+  <section id="gallery" aria-label="本次会话的弦艺术作品">
+    <button id="gallery-close" type="button" aria-label="关闭画廊">×</button>
+    <div id="gallery-items"></div>
+  </section>
 </body>
 </html>
